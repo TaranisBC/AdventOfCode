@@ -1,16 +1,13 @@
 import math
 
 with open("input.txt","r") as f:
-    data = f.read().splitlines()
+    ids = [int(x) for x in f.read().splitlines()]
 
-numbers = [int(x) for x in data]
-
-all_ids = set(numbers)
-
+distinct_ids = set(ids)
 id_count = {}
 
-for id in all_ids:
-    id_count[id] = numbers.count(id)
+for id in distinct_ids:
+    id_count[id] = ids.count(id)
 
 most_common = []
 # Partie 2
