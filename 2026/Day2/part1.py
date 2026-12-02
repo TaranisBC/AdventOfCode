@@ -15,3 +15,5 @@ for point in program:
 
 print(distance)
 
+# Part 2
+print(len(program) * 6 - 5)
