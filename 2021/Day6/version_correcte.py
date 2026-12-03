@@ -26,4 +26,4 @@ while jour < 80:
 end_time = time.perf_counter()
 time_taken = end_time - start_time
 print(sum(poissons_tries))
-print(f"Le script s'est exécuté en {time_taken:.4f} secondes")
+print(f"Le script s'est exécuté en {time_taken * 1000 :.4f} ms")
