@@ -1,5 +1,4 @@
 import itertools
-import numpy as np
 
 def trouver_sommets(grille):
     sommets = []
@@ -15,34 +14,25 @@ with open("input.txt","r") as f:
 sommets = trouver_sommets(grid)
 sommets_set = set(sorted(sommets))
 
-combinaisons = list(itertools.combinations(sommets,2))
-# coord = tuple(sum(x) for x in zip(coord, change))
 carres_valides = set()
 
-for combinaison in combinaisons:
+for combinaison in itertools.combinations(sommets,2):
     dy = combinaison[1][0] - combinaison[0][0]
     dx = combinaison[1][1] - combinaison[0][1]
     rotation_haut = (-dx, dy)
     rotation_bas = (dx, -dy)
 
-    sommet1_haut = tuple(sum(x) for x in zip(combinaison[0], rotation_haut))
-    sommet2_haut = tuple(sum(x) for x in zip(combinaison[1], rotation_haut))
+    sommet1_haut = (combinaison[0][0] + rotation_haut[0], combinaison[0][1] + rotation_haut[1])
+    sommet2_haut = (combinaison[1][0] + rotation_haut[0], combinaison[1][1] + rotation_haut[1])
 
-    sommet1_bas = tuple(sum(x) for x in zip(combinaison[0], rotation_bas))
-    sommet2_bas = tuple(sum(x) for x in zip(combinaison[1], rotation_bas))
+    if sommet1_haut in sommets_set and sommet2_haut in sommets_set:
+        carres_valides.add(tuple(sorted([combinaison[0], combinaison[1], sommet1_haut, sommet2_haut])))
 
-    nouveaux_carres = [[combinaison[0], combinaison[1], sommet1_haut, sommet2_haut], [combinaison[0], combinaison[1], sommet1_bas, sommet2_bas]]
+    sommet1_bas = (combinaison[0][0] + rotation_bas[0], combinaison[0][1] + rotation_bas[1])
+    sommet2_bas = (combinaison[1][0] + rotation_bas[0], combinaison[1][1] + rotation_bas[1])
 
-    for carre in nouveaux_carres:
-        if any(c[0] < 0 or c[1] < 0 for c in carre):
-            pass
-        elif len(set(carre)) != 4:
-            pass
-
-        else:
-            if all(c in sommets_set for c in carre):
-                carre.sort()
-                carres_valides.add(tuple(carre))
+    if sommet1_bas in sommets_set and sommet2_bas in sommets_set:
+        carres_valides.add(tuple(sorted([combinaison[0], combinaison[1], sommet1_bas, sommet2_bas])))
 
 print(len(carres_valides))
 
