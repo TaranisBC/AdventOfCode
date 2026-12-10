@@ -1,10 +1,5 @@
-import itertools
-
 def verifier_connections(point, grille):
     connections_possibles = []
-    blocking = ["X", "#"]
-    positions = ["G", "D", "B", "H"]
-    #haut i-1, j
     combinaisons = [("G", "D"), ("G", "B"), ("G", "H"), ("D", "B"), ("D", "H"), ("B", "H")]
     connection = ["-", "7", "J", "F", "L", "|"]
     #haut i-1, j
@@ -49,9 +44,7 @@ def verifier_connections(point, grille):
         return ""
 
 
-
-
-with open("testinput.txt","r") as f:
+with open("input.txt","r") as f:
     grid = f.read().splitlines()
 
 #### Setup
@@ -83,3 +76,21 @@ while True:
 
 for line in grid:
     print(line)
+
+temps_impression = {
+    "|" : 2,
+    "-" : 3,
+    "F" : 5,
+    "7" : 7,
+    "L" : 11,
+    "J" : 13
+}
+
+temps = 0
+for i in range(len(grid)):
+    for j in range(len(grid[i])):
+        if grid[i][j] in temps_impression.keys():
+            temps_pour_trace = temps_impression[grid[i][j]] * (1 + (i - 1) + (1000 * (j-1)))
+            temps += temps_pour_trace
+
+print(temps)
