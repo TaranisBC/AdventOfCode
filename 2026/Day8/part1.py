@@ -11,6 +11,7 @@ while len(seed) < start + length:
     seed += new_segment
     i += 1
     segment_length += 1
+    print(start - len(seed))
 
 password = seed[start - 1: start - 1 + length]
 print(password)
