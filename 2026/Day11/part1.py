@@ -1,22 +1,21 @@
-with open("testinput.txt","r") as f:
+with open("input.txt","r") as f:
     data = f.read().splitlines()
-
-instructions = []
-
-for line in data:
-    instructions.append(line.split(" ")[2:])
 
 acc = 2026
 
-for instruction in instructions:
-    print(instruction)
-    if "if" in instruction:
-        symbole = instruction[6]
-        comparaison = instruction[7]
+for line in data:
+    print(line)
+    instructions = line.split(" ")
+    calcul = " ".join(instructions[:5])
+    if "if" in line:
+        symbole = instructions[7]
+        comparaison = instructions[8]
 
         if symbole == "<" and acc < int(comparaison):
-            #TODO traiter l'opération sur l'accumulateur
-            pass
-        elif symbole == ">" and acc == int(comparaison):
-            #TODO traiter l'opération sur l'accumulateur
-            pass
+            exec(calcul)
+        elif symbole == ">" and acc > int(comparaison):
+            exec(calcul)
+    else:
+        exec(calcul)
+
+print(acc)
